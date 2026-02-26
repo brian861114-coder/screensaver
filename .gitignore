@@ -1,0 +1,13 @@
+# By PyInstaller
+build/
+dist/
+*.spec
+
+# Resources (Private media)
+my_music/
+my_photos/
+screensaver_final_package/
+
+# Python
+__pycache__/
+*.pyc

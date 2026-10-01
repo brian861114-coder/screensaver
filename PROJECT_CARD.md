@@ -24,6 +24,7 @@ card_reviewed: 2026-09-24
 ## 結構與入口
 - `screensaver.py`：唯一主程式
 - 啟動：`python screensaver.py`（ARCHITECTURE：需 pygame、pywin32、screen_brightness_control）
+- 導覽手冊：`PROJECT_GUIDE.html`（cursor-grok-4.6-medium 產生，2026-10-01；來源未逐條人工核對）
 
 ## 外部依賴
 - 無雲端 API。執行依賴本機 Windows 與上述 Python 套件。無 `requirements.txt`。

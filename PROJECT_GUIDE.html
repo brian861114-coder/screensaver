@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>專案導覽</title>
+<style>
+:root {
+  --paper: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #f0ede6;
+  --ink: #1d1f23;
+  --ink-2: #4a4f57;
+  --ink-3: #7b8089;
+  --line: #e2ddd3;
+  --accent: #0f6e66;
+  --accent-soft: #dcefec;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --danger: #a3372f;
+  --danger-soft: #f8e3e0;
+  --ok: #2f6d2f;
+  --ok-soft: #e2f0dd;
+  --code-bg: #1f2227;
+  --code-ink: #e8e6e1;
+  --shadow: 0 1px 2px rgba(30, 25, 15, .05), 0 4px 16px rgba(30, 25, 15, .05);
+  --radius: 12px;
+  --sans: "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  --mono: "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141619; --surface: #1c1f23; --surface-2: #23272c;
+    --ink: #e9e7e2; --ink-2: #b7b9bd; --ink-3: #868a91; --line: #2f343a;
+    --accent: #5cc4b8; --accent-soft: #173a37;
+    --warn: #e8b35a; --warn-soft: #3a2d15;
+    --danger: #ef8a80; --danger-soft: #3d1f1c;
+    --ok: #8fcf8a; --ok-soft: #1f3320;
+    --code-bg: #0e1013; --code-ink: #e8e6e1;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141619; --surface: #1c1f23; --surface-2: #23272c;
+  --ink: #e9e7e2; --ink-2: #b7b9bd; --ink-3: #868a91; --line: #2f343a;
+  --accent: #5cc4b8; --accent-soft: #173a37;
+  --warn: #e8b35a; --warn-soft: #3a2d15;
+  --danger: #ef8a80; --danger-soft: #3d1f1c;
+  --ok: #8fcf8a; --ok-soft: #1f3320;
+  --code-bg: #0e1013; --code-ink: #e8e6e1;
+  --shadow: none; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.75 var(--sans); -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+:not(pre) > code {
+  background: var(--surface-2); border: 1px solid var(--line);
+  padding: .05em .4em; border-radius: 6px; word-break: break-all;
+}
+
+/* Layout */
+.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; gap: 48px; padding: 0 32px; }
+nav.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 40px 0 32px; }
+.toc-title { font-size: 12px; letter-spacing: .12em; color: var(--ink-3); text-transform: uppercase; margin: 0 0 12px 12px; }
+.toc a {
+  display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 8px;
+  color: var(--ink-2); text-decoration: none; font-size: 14.5px;
+}
+.toc a .n { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); width: 18px; }
+.toc a:hover { background: var(--surface-2); color: var(--ink); }
+.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.toc a.active .n { color: var(--accent); }
+.toc-foot { margin: 20px 12px 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.theme-btn {
+  font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 1px solid var(--line);
+  border-radius: 8px; padding: 4px 10px; cursor: pointer;
+}
+main { padding: 40px 0 96px; min-width: 0; }
+
+/* Hero */
+.hero { padding: 8px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-3); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge.active { color: var(--ok); background: var(--ok-soft); }
+.badge.maintained { color: var(--accent); background: var(--accent-soft); }
+.badge.paused { color: var(--warn); background: var(--warn-soft); }
+.badge.archived { color: var(--ink-3); background: var(--surface-2); }
+h1 { font-size: clamp(30px, 4.2vw, 42px); line-height: 1.2; margin: 14px 0 8px; letter-spacing: -.01em; }
+.tagline { font-size: 18px; color: var(--ink-2); margin: 0 0 18px; max-width: 46em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.chips li { font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); }
+.pathline { font-family: var(--mono); font-size: 13px; color: var(--ink-3); word-break: break-all; }
+
+/* Sections */
+section { padding-top: 44px; }
+h2 { display: flex; align-items: baseline; gap: 12px; font-size: 23px; margin: 0 0 6px; }
+h2 .n { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+.lede { color: var(--ink-3); font-size: 14.5px; margin: 0 0 18px; }
+.steps, .tasks, .checks { grid-template-columns: minmax(0, 1fr); }
+.card { min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* TL;DR */
+.tldr { padding: 20px 24px; border-left: 4px solid var(--accent); }
+.tldr ol { margin: 0; padding-left: 1.3em; }
+.tldr li { margin: 4px 0; font-size: 16.5px; }
+.tldr li::marker { color: var(--accent); font-weight: 700; }
+
+/* Source tag */
+.src {
+  display: inline-block; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+  background: var(--surface-2); border-radius: 5px; padding: 0 6px; margin-top: 6px; word-break: break-all;
+}
+.src.unverified { color: var(--warn); background: var(--warn-soft); }
+
+/* Quickstart */
+.steps { counter-reset: step; display: grid; gap: 14px; }
+.step { padding: 16px 20px 16px 64px; position: relative; }
+.step::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 20px; top: 16px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--surface); font-weight: 700; font-size: 14px;
+  display: grid; place-items: center;
+}
+.step h3 { margin: 0 0 4px; font-size: 16.5px; }
+.step p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; }
+.cmd { position: relative; margin: 10px 0 0; }
+.cmd pre {
+  margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 9px;
+  padding: 12px 84px 12px 14px; overflow-x: auto; font: 13.5px/1.6 var(--mono);
+}
+.copy {
+  position: absolute; top: 7px; right: 7px; font: 12px var(--sans); color: var(--code-ink);
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 6px;
+  padding: 3px 10px; cursor: pointer;
+}
+.copy:hover { background: rgba(255,255,255,.2); }
+
+/* Glance */
+.glance { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.fact { padding: 16px 18px; }
+.fact .k { font-size: 12.5px; letter-spacing: .06em; color: var(--ink-3); }
+.fact .v { font-size: 15.5px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+
+/* Flow */
+.flow { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; overflow-x: auto; padding-bottom: 6px; }
+.node { flex: 1 0 190px; padding: 14px 16px; min-width: 0; }
+.node .src { word-break: normal; overflow-wrap: anywhere; }
+.node .t { font-weight: 700; font-size: 15px; }
+.node .d { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
+.arrow { flex: 0 0 34px; display: grid; place-items: center; color: var(--accent); font-size: 20px; }
+
+/* Tree */
+.tree { padding: 18px 20px; font-family: var(--mono); font-size: 13.5px; line-height: 1.9; overflow-x: auto; }
+.tree .row { display: grid; grid-template-columns: minmax(180px, max-content) 1fr; gap: 20px; white-space: nowrap; }
+.tree .p { color: var(--ink); }
+.tree .p.dir { color: var(--accent); font-weight: 600; }
+.tree .note { font-family: var(--sans); color: var(--ink-3); white-space: normal; font-size: 13.5px; }
+
+/* Table */
+.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.tbl th { text-align: left; font-size: 12.5px; color: var(--ink-3); font-weight: 600; letter-spacing: .05em; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 12px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td:first-child { font-family: var(--mono); font-size: 13px; word-break: break-all; width: 38%; }
+
+/* Tasks (details) */
+.tasks { display: grid; gap: 10px; }
+details.task { padding: 0; }
+details.task summary {
+  list-style: none; cursor: pointer; padding: 14px 20px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px;
+}
+details.task summary::-webkit-details-marker { display: none; }
+details.task summary::after { content: "＋"; color: var(--accent); font-weight: 400; }
+details.task[open] summary::after { content: "－"; }
+details.task .body { padding: 0 20px 16px; border-top: 1px dashed var(--line); }
+details.task ol { margin: 12px 0 0; padding-left: 1.3em; color: var(--ink-2); }
+
+/* Pitfalls */
+.pits { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.pit { padding: 18px 20px; border-top: 3px solid var(--danger); }
+.pit .sym { font-weight: 700; margin-bottom: 8px; }
+.pit dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14.5px; }
+.pit dt { color: var(--ink-3); font-size: 13px; padding-top: 1px; }
+.pit dd { margin: 0; color: var(--ink-2); }
+
+/* Verify */
+.checks { display: grid; gap: 10px; }
+.check { padding: 14px 20px; }
+.check .w { font-weight: 600; }
+
+/* Unknowns */
+.unknowns { padding: 18px 22px; background: var(--warn-soft); border-color: transparent; }
+.unknowns ul { margin: 0; padding-left: 1.2em; }
+.unknowns li { margin: 4px 0; }
+.unknowns li::marker { content: "？ "; color: var(--warn); font-weight: 700; }
+
+/* Glossary */
+.gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.term { padding: 14px 18px; }
+.term .t { font-weight: 700; }
+.term .m { color: var(--ink-2); font-size: 14.5px; }
+
+.empty { color: var(--ink-3); font-size: 14.5px; font-style: italic; }
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; gap: 0; padding: 0 16px; }
+  nav.toc { position: static; height: auto; padding: 20px 0 0; display: none; }
+  main { padding-top: 24px; }
+  .flow { flex-direction: column; overflow: visible; }
+  .arrow { flex: 0 0 26px; transform: rotate(90deg); }
+  .node { flex: 0 0 auto; }
+  .tbl td:first-child { width: auto; }
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; }
+  .tbl thead { display: none; }
+  .tbl tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .tbl tr:last-child { border-bottom: 0; }
+  .tbl td { border: 0; padding: 4px 18px; }
+}
+@media print {
+  nav.toc, .copy, .theme-btn { display: none; }
+  .shell { display: block; }
+  body { background: #fff; }
+  details.task > .body { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="toc" aria-label="目錄">
+    <p class="toc-title">導覽</p>
+    <div id="toc"></div>
+    <div class="toc-foot"><button class="theme-btn" id="themeBtn" type="button">切換深淺色</button></div>
+  </nav>
+  <main id="app"></main>
+</div>
+
+<!--
+  ============================================================
+  內容資料區：只修改下面這個 JSON，不要改 HTML、CSS 或 JS。
+  欄位規格見 FILL_PROMPT.md。build.py 會自動替換 GUIDE_DATA 區塊。
+  ============================================================
+-->
+<script type="application/json" id="guide-data">
+/*GUIDE_DATA_START*/{
+  "meta": {
+    "id": "screensaver",
+    "name": "screensaver（全螢幕相片音樂播放）",
+    "tagline": "Windows 上全螢幕輪播本機相片並播本機音樂",
+    "status": "archived",
+    "reviewed": "2026-10-01",
+    "generated_by": "cursor-grok-4.6-medium via Cursor CLI",
+    "path": "C:\\Users\\brian\\Downloads\\10_projects\\19_archive\\screensaver",
+    "stack": [
+      "Python",
+      "pygame",
+      "pywin32",
+      "Windows Media Player COM",
+      "screen_brightness_control",
+      "PyInstaller"
+    ]
+  },
+  "tldr": [
+    "這是單一檔 `screensaver.py` 的 Windows 本機程式：全螢幕輪播 `my_photos/` 相片，並用 Windows Media Player 播 `my_music/`。",
+    "日常用法是在程式同層放好媒體後執行 `python screensaver.py`；移動滑鼠超過約 30 像素、按鍵或滑鼠鍵可結束（啟動後 2 秒內不結束）。",
+    "個人媒體被 `.gitignore` 排除，repo 沒有 `requirements.txt` 與 spec；亮度套件可缺，WMP 失敗時仍可能只播照片。"
+  ],
+  "quickstart": [
+    {
+      "title": "安裝 Python 3 並加入 PATH",
+      "command": "",
+      "note": "到 python.org 安裝 Python 3，安裝時勾選 Add Python to PATH。精確小版本未鎖定。",
+      "source": "ARCHITECTURE_for_VibeCoder.md:44"
+    },
+    {
+      "title": "安裝執行套件",
+      "command": "pip install pygame\npip install pywin32\npip install screen_brightness_control",
+      "note": "`screen_brightness_control` 失敗時程式仍可跑，只是不會自動調亮度。`pywin32` 在原始碼 import 旁也有同樣提示。",
+      "source": "ARCHITECTURE_for_VibeCoder.md:45-49"
+    },
+    {
+      "title": "準備本機媒體資料夾",
+      "command": "",
+      "note": "在 `screensaver.py` 同層建立 `my_photos/`（`.jpg` `.jpeg` `.png` `.bmp`）與 `my_music/`（`.mp3` `.wav`）。這兩夾被 git 忽略，目前工作區根目錄未見實體資料夾。",
+      "source": "screensaver.py:141-145"
+    },
+    {
+      "title": "啟動全螢幕播放",
+      "command": "python screensaver.py",
+      "note": "照片每 5 秒換一張（清單會 `random.shuffle`）；音樂音量固定 40%；亮度降為一半；並呼叫 Windows API 防止睡眠。",
+      "source": "ARCHITECTURE_for_VibeCoder.md:11"
+    },
+    {
+      "title": "結束並還原亮度",
+      "command": "",
+      "note": "寬限期後：鍵盤、滑鼠鍵，或滑鼠位移大於 30 像素即結束；接著 `restore_brightness`、解除防睡眠、`pygame.quit`。當掉時文件建議工作管理員結束 Python。",
+      "source": "screensaver.py:186-223"
+    }
+  ],
+  "glance": [
+    {
+      "label": "入口",
+      "value": "唯一主程式 `screensaver.py`，`if __name__ == \"__main__\"` 呼叫 `main()`",
+      "source": "screensaver.py:225-226"
+    },
+    {
+      "label": "資料位置",
+      "value": "執行時掃描同層（或打包後 exe 目錄／上一層）的 `my_photos/`、`my_music/`；不寫新檔、不連網",
+      "source": "screensaver.py:55-68"
+    },
+    {
+      "label": "設定檔",
+      "value": "無 `.env`、無 `requirements.txt`；間隔、音量、亮度倍率寫死在程式常數",
+      "source": "ARCHITECTURE_for_VibeCoder.md:67"
+    },
+    {
+      "label": "測試",
+      "value": "repo 內無測試目錄或測試指令",
+      "source": "PROJECT_CARD.md:20-21"
+    },
+    {
+      "label": "對外連線",
+      "value": "執行時無雲端 API；文件僅提到用 GitHub 存程式碼",
+      "source": "ARCHITECTURE_for_VibeCoder.md:60-67"
+    },
+    {
+      "label": "部署方式",
+      "value": "本機 `python screensaver.py`；可選 PyInstaller 打成 exe。README 寫有 spec，但 `.gitignore` 忽略 `*.spec`，工作區未見該檔",
+      "source": ".gitignore:1-4"
+    },
+    {
+      "label": "專案狀態",
+      "value": "封存在 `19_archive`；卡片標 archived，下一步是待確認還要不要用",
+      "source": "PROJECT_CARD.md:37-40"
+    }
+  ],
+  "flow": [
+    {
+      "name": "解析基底目錄",
+      "role": "`get_base_dir()`：腳本用 `__file__` 目錄；PyInstaller 用 exe 目錄，若沒有 `my_photos` 再試上一層（因 exe 常在 `dist/`）",
+      "source": "screensaver.py:55-67"
+    },
+    {
+      "name": "掃描媒體清單",
+      "role": "`list_files` 遞迴收集副檔名符合的路徑；缺目錄就印 ❌ 並回傳空清單，再 `random.shuffle`",
+      "source": "screensaver.py:69-79"
+    },
+    {
+      "name": "全螢幕顯示",
+      "role": "pygame 全螢幕、藏滑鼠；`draw_image` 等比縮放置中黑底；每 5 秒 `CHANGE_PHOTO_EVENT` 換下一張",
+      "source": "screensaver.py:133-158"
+    },
+    {
+      "name": "音樂播放",
+      "role": "`WMPPlayer` 以 `WMPlayer.OCX` 設音量 40 並設 `url` 播放；迴圈偵測 `playState == 1` 後播下一首",
+      "source": "screensaver.py:15-31"
+    },
+    {
+      "name": "亮度與防睡眠",
+      "role": "啟動時 `prevent_sleep_on` 與亮度減半；結束時還原亮度並 `prevent_sleep_off`",
+      "source": "screensaver.py:42-52"
+    },
+    {
+      "name": "結束條件",
+      "role": "前 2 秒寬限期；之後按鍵、滑鼠鍵或位移 > 30 像素離開主迴圈並清理",
+      "source": "screensaver.py:186-203"
+    }
+  ],
+  "tree": [
+    {
+      "path": "screensaver.py",
+      "note": "全部行為都在這個單檔主程式"
+    },
+    {
+      "path": "ARCHITECTURE_for_VibeCoder.md",
+      "note": "給非工程師的架構、安裝、故障排除說明"
+    },
+    {
+      "path": "README.md",
+      "note": "中英功能摘要；其中 spec 檔名與 repo 現況不一致"
+    },
+    {
+      "path": "PROJECT_CARD.md",
+      "note": "封存卡片：路徑、禁區、未驗收項"
+    },
+    {
+      "path": ".gitignore",
+      "note": "忽略 PyInstaller 產物、`*.spec`、以及個人媒體目錄"
+    },
+    {
+      "path": "my_photos/",
+      "note": "執行時照片根目錄（git 忽略；工作區根目錄目前未見）"
+    },
+    {
+      "path": "my_music/",
+      "note": "執行時音樂根目錄（git 忽略；工作區根目錄目前未見）"
+    },
+    {
+      "path": "build/",
+      "note": "PyInstaller 建置目錄（僅出現在 gitignore，非原始碼）"
+    },
+    {
+      "path": "dist/",
+      "note": "常見 exe 輸出目錄；`get_base_dir` 會因此往上一層找 `my_photos`"
+    },
+    {
+      "path": "screensaver_final_package/",
+      "note": "gitignore 中的封裝目錄名稱，repo 內未見內容"
+    }
+  ],
+  "key_files": [
+    {
+      "path": "screensaver.py",
+      "why": "改間隔、音量、亮度、結束手勢、媒體路徑或 WMP 行為都只會改這裡",
+      "source": "screensaver.py:129"
+    },
+    {
+      "path": "ARCHITECTURE_for_VibeCoder.md",
+      "why": "安裝步驟、使用方式與故障對照比 README 完整，改功能前先對齊預期行為",
+      "source": "ARCHITECTURE_for_VibeCoder.md:7"
+    },
+    {
+      "path": ".gitignore",
+      "why": "避免把個人照片／音樂或打包產物 commit 上去",
+      "source": ".gitignore:6-9"
+    },
+    {
+      "path": "README.md",
+      "why": "對外功能清單；但 spec 檔描述已過期，需和實際檔案對照",
+      "source": "README.md:16-18"
+    },
+    {
+      "path": "PROJECT_CARD.md",
+      "why": "封存狀態、素材禁區、以及「README 有 spec 但 repo 沒有」的已知落差",
+      "source": "PROJECT_CARD.md:31-35"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "換成自己的照片與音樂",
+      "steps": [
+        "在 `screensaver.py` 同層建立 `my_photos/` 與 `my_music/`",
+        "放入支援副檔名的檔案（照片可含子資料夾，因為 `os.walk`）",
+        "執行 `python screensaver.py`；若缺檔會在畫面顯示黃色提示與 `base_dir`"
+      ],
+      "source": "screensaver.py:69-78"
+    },
+    {
+      "title": "調整換圖間隔、音量或亮度",
+      "steps": [
+        "換圖毫秒：`pygame.time.set_timer(CHANGE_PHOTO_EVENT, 5000)`",
+        "音量：`self.player.settings.volume = 40`",
+        "亮度：`int(val * 0.5)`；結束手勢距離與寬限期分別是 `dist > 30` 與 `< 2000`"
+      ],
+      "source": "screensaver.py:20"
+    },
+    {
+      "title": "在新電腦重裝執行環境",
+      "steps": [
+        "安裝 Python 3（Add to PATH）",
+        "`pip install pygame pywin32 screen_brightness_control`",
+        "複製 `screensaver.py` 並自備兩個媒體資料夾後執行"
+      ],
+      "source": "ARCHITECTURE_for_VibeCoder.md:43-51"
+    },
+    {
+      "title": "打包成 exe（需自行產生 spec）",
+      "steps": [
+        "`pip install pyinstaller`",
+        "自行產生 spec／打包；不要指望 repo 裡的 `我的自動螢幕保護程式.spec`",
+        "把 `my_photos/` 放在 exe 同層，若 exe 在 `dist/` 則可放在上一層（`get_base_dir` 會回退）"
+      ],
+      "source": "ARCHITECTURE_for_VibeCoder.md:52"
+    }
+  ],
+  "pitfalls": [
+    {
+      "symptom": "全螢幕出現黃色字：找不到檔案，並顯示照片數／音樂數與路徑",
+      "cause": "`my_photos` 或 `my_music` 不存在、副檔名不符，或打包後基底目錄不是你放媒體的那層",
+      "fix": "看畫面上的 `路徑:` 是否為預期資料夾；把媒體放到該路徑下的兩個子目錄",
+      "source": "screensaver.py:170-178"
+    },
+    {
+      "symptom": "命令列印出 ❌ 無法啟動 Windows Media Player",
+      "cause": "`pywin32` 未裝好，或無法 `Dispatch(\"WMPlayer.OCX\")`（註解寫為避開記憶體不足而用此物件）",
+      "fix": "安裝／修復 `pywin32` 與 Windows Media Player；照片輪播仍可繼續",
+      "source": "screensaver.py:17-23"
+    },
+    {
+      "symptom": "亮度沒有降低，但畫面與音樂可能正常",
+      "cause": "`import screen_brightness_control` 失敗時 `sbc = None`，`reduce_brightness_to_half` 直接回傳空 dict",
+      "fix": "再裝 `screen_brightness_control`，或接受此機不調亮度；不影響其他功能",
+      "source": "screensaver.py:8-12"
+    },
+    {
+      "symptom": "依 README 尋找 `我的自動螢幕保護程式.spec` 卻找不到",
+      "cause": "README 仍列出該檔，但 `.gitignore` 有 `*.spec`，架構文件與專案卡片都寫 repo 內未發現",
+      "fix": "用 PyInstaller 自行產生 spec，不要當成套件遺失",
+      "source": "ARCHITECTURE_for_VibeCoder.md:26"
+    },
+    {
+      "symptom": "打包後 exe 找不到照片（可能回到上一層才看得到 `my_photos`）",
+      "cause": "`_MEIPASS` 分支優先在 exe 目錄找 `my_photos`，沒有則用 `os.path.dirname(exe_dir)`",
+      "fix": "媒體放在 exe 旁，或放在 `dist/` 的上一層（與 `screensaver.py` 原始專案根同一層）",
+      "source": "screensaver.py:57-65"
+    }
+  ],
+  "verify": [
+    {
+      "what": "主程式能啟動全螢幕（需已裝套件與 Windows）",
+      "command": "python screensaver.py",
+      "source": "ARCHITECTURE_for_VibeCoder.md:11"
+    },
+    {
+      "what": "缺媒體時應出現黃色提示而非直接崩潰",
+      "command": "",
+      "source": "screensaver.py:170-179"
+    },
+    {
+      "what": "WMP 失敗時應印 ❌ 且 `self.player is None`",
+      "command": "",
+      "source": "screensaver.py:21-23"
+    }
+  ],
+  "unknowns": [
+    "README.md 列出 `我的自動螢幕保護程式.spec`，但 `.gitignore` 忽略 `*.spec`，且 `ARCHITECTURE_for_VibeCoder.md`／`PROJECT_CARD.md` 寫 repo 內沒有該檔；以工作區實際檔案為準。",
+    "無 `requirements.txt`，pygame／pywin32／screen_brightness_control 的版本未鎖定。",
+    "本次未能執行 `git log`，無法從 commit 訊息補坑；功能項在 `PROJECT_CARD.md` 標為未驗收。",
+    "工作區根目錄未見到 `my_photos/`、`my_music/`；媒體是否仍在其他磁碟路徑需人工確認。",
+    "主迴圈在 `wmp.player` 存在且 `playState == 1` 時會對 `tracks` 取下一首；`tracks` 為空時是否安全，文件未寫，未實測。",
+    "遠端 GitHub URL、公開／私有性質僅見於架構文件表格，本次未核對 `git remote`。"
+  ],
+  "glossary": [
+    {
+      "term": "screensaver.py",
+      "meaning": "本專案唯一程式檔，顯示、音樂、亮度、防睡眠都在裡面"
+    },
+    {
+      "term": "my_photos / my_music",
+      "meaning": "要自己準備、跟程式放一起的照片與音樂資料夾，不會進 git"
+    },
+    {
+      "term": "WMPPlayer / WMPlayer.OCX",
+      "meaning": "用 COM 遙控 Windows Media Player 播 mp3／wav，程式不自己解碼音訊"
+    },
+    {
+      "term": "get_base_dir",
+      "meaning": "判斷現在是跑 `.py` 還是 PyInstaller exe，用來找媒體資料夾"
+    },
+    {
+      "term": "寬限期",
+      "meaning": "啟動後 2 秒內移動滑鼠或按鍵不會結束，避免一進去就關掉"
+    },
+    {
+      "term": "screen_brightness_control",
+      "meaning": "可選的亮度套件；沒裝就跳過調光"
+    }
+  ]
+}/*GUIDE_DATA_END*/
+</script>
+
+<script>
+(function () {
+  var raw = document.getElementById("guide-data").textContent
+    .replace("/*GUIDE_DATA_START*/", "").replace("/*GUIDE_DATA_END*/", "");
+  var G;
+  try { G = JSON.parse(raw); } catch (e) {
+    document.getElementById("app").textContent = "導覽資料 JSON 格式錯誤：" + e.message;
+    return;
+  }
+  var app = document.getElementById("app");
+  var STATUS = { active: "開發中", maintained: "維護中", paused: "暫停", archived: "已封存" };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  // Inline `code` only; everything else stays plain text (no HTML injection).
+  function rich(tag, cls, text) {
+    var n = el(tag, cls);
+    String(text || "").split(/(`[^`]+`)/).forEach(function (part) {
+      if (/^`[^`]+`$/.test(part)) n.appendChild(el("code", null, part.slice(1, -1)));
+      else if (part) n.appendChild(document.createTextNode(part));
+    });
+    return n;
+  }
+  function src(s) {
+    var v = (s || "").trim() || "未查證";
+    return el("span", "src" + (v === "未查證" ? " unverified" : ""), v === "未查證" ? "未查證" : "來源：" + v);
+  }
+  function arr(x) { return Array.isArray(x) ? x : []; }
+
+  var sections = [];
+  function section(id, title, lede, build, items) {
+    var s = el("section"); s.id = id;
+    var h = el("h2"); h.appendChild(el("span", "n", String(sections.length + 1).padStart(2, "0")));
+    h.appendChild(document.createTextNode(title));
+    s.appendChild(h);
+    if (lede) s.appendChild(el("p", "lede", lede));
+    if (items !== undefined && arr(items).length === 0) s.appendChild(el("p", "empty", "（這個專案沒有相關內容）"));
+    else build(s);
+    sections.push({ id: id, title: title });
+    app.appendChild(s);
+  }
+
+  // Hero
+  var m = G.meta || {};
+  document.title = (m.name || "專案") + " · 導覽";
+  var hero = el("header", "hero");
+  var eb = el("div", "eyebrow");
+  var st = m.status in STATUS ? m.status : "archived";
+  eb.appendChild(el("span", "badge " + st, STATUS[st]));
+  if (m.reviewed) eb.appendChild(el("span", null, "檢視日期 " + m.reviewed));
+  if (m.id) eb.appendChild(el("span", "mono", m.id));
+  hero.appendChild(eb);
+  hero.appendChild(el("h1", null, m.name || "未命名專案"));
+  if (m.tagline) hero.appendChild(el("p", "tagline", m.tagline));
+  var chips = el("ul", "chips");
+  arr(m.stack).forEach(function (t) { chips.appendChild(el("li", null, t)); });
+  if (chips.children.length) hero.appendChild(chips);
+  if (m.path) hero.appendChild(el("div", "pathline", m.path));
+  app.appendChild(hero);
+
+  section("tldr", "三句話看懂", null, function (s) {
+    var c = el("div", "card tldr"), ol = el("ol");
+    arr(G.tldr).forEach(function (t) { ol.appendChild(rich("li", null, t)); });
+    c.appendChild(ol); s.appendChild(c);
+  }, G.tldr);
+
+  section("quickstart", "10 分鐘跑起來", "照順序做完，就能在本機看到它運作。", function (s) {
+    var w = el("div", "steps");
+    arr(G.quickstart).forEach(function (q) {
+      var c = el("div", "card step");
+      c.appendChild(el("h3", null, q.title));
+      if (q.command) {
+        var box = el("div", "cmd"), pre = el("pre"), btn = el("button", "copy", "複製");
+        pre.textContent = q.command; btn.type = "button";
+        btn.addEventListener("click", function () {
+          var done = function () { btn.textContent = "已複製"; setTimeout(function () { btn.textContent = "複製"; }, 1400); };
+          if (navigator.clipboard) navigator.clipboard.writeText(q.command).then(done, function () {});
+        });
+        box.appendChild(pre); box.appendChild(btn); c.appendChild(box);
+      }
+      if (q.note) c.appendChild(rich("p", null, q.note));
+      c.appendChild(src(q.source));
+      w.appendChild(c);
+    });
+    s.appendChild(w);
+  }, G.quickstart);
+
+  section("glance", "一眼看完", null, function (s) {
+    var g = el("div", "glance");
+    arr(G.glance).forEach(function (f) {
+      var c = el("div", "card fact");
+      c.appendChild(el("div", "k", f.label));
+      c.appendChild(rich("div", "v", f.value));
+      c.appendChild(src(f.source));
+      g.appendChild(c);
+    });
+    s.appendChild(g);
+  }, G.glance);
+
+  section("flow", "資料怎麼流", "從輸入到輸出的主要路徑。", function (s) {
+    var f = el("div", "flow");
+    arr(G.flow).forEach(function (n, i) {
+      if (i) f.appendChild(el("div", "arrow", "→"));
+      var c = el("div", "card node");
+      c.appendChild(el("div", "t", n.name));
+      c.appendChild(rich("div", "d", n.role));
+      c.appendChild(src(n.source));
+      f.appendChild(c);
+    });
+    s.appendChild(f);
+  }, G.flow);
+
+  section("tree", "資料夾地圖", "只列出值得知道的部分。", function (s) {
+    var c = el("div", "card tree");
+    arr(G.tree).forEach(function (t) {
+      var p = String(t.path || ""), clean = p.replace(/\/$/, "");
+      var depth = clean.split("/").length - 1;
+      var r = el("div", "row");
+      var pe = el("span", "p" + (/\/$/.test(p) ? " dir" : ""), "\u00a0".repeat(depth * 3) + (depth ? "└ " : "") + (clean.split("/").pop() + (/\/$/.test(p) ? "/" : "")));
+      r.appendChild(pe); r.appendChild(el("span", "note", t.note || ""));
+      c.appendChild(r);
+    });
+    s.appendChild(c);
+  }, G.tree);
+
+  section("files", "關鍵檔案", "改功能前先讀這幾個。", function (s) {
+    var c = el("div", "card"), t = el("table", "tbl");
+    var th = el("thead"), hr = el("tr");
+    hr.appendChild(el("th", null, "檔案")); hr.appendChild(el("th", null, "為什麼重要"));
+    th.appendChild(hr); t.appendChild(th);
+    var tb = el("tbody");
+    arr(G.key_files).forEach(function (k) {
+      var r = el("tr"); r.appendChild(el("td", null, k.path));
+      var d = rich("td", null, k.why); d.appendChild(el("br")); d.appendChild(src(k.source));
+      r.appendChild(d); tb.appendChild(r);
+    });
+    t.appendChild(tb); c.appendChild(t); s.appendChild(c);
+  }, G.key_files);
+
+  section("tasks", "常見任務", "點開看步驟。", function (s) {
+    var w = el("div", "tasks");
+    arr(G.tasks).forEach(function (k) {
+      var d = el("details", "card task"); d.appendChild(el("summary", null, k.title));
+      var b = el("div", "body"), ol = el("ol");
+      arr(k.steps).forEach(function (x) { ol.appendChild(rich("li", null, x)); });
+      b.appendChild(ol); b.appendChild(src(k.source)); d.appendChild(b); w.appendChild(d);
+    });
+    s.appendChild(w);
+  }, G.tasks);
+
+  section("pitfalls", "踩過的坑", "症狀 → 原因 → 解法。", function (s) {
+    var w = el("div", "pits");
+    arr(G.pitfalls).forEach(function (p) {
+      var c = el("div", "card pit");
+      c.appendChild(el("div", "sym", p.symptom));
+      var dl = el("dl");
+      dl.appendChild(el("dt", null, "原因")); dl.appendChild(rich("dd", null, p.cause));
+      dl.appendChild(el("dt", null, "解法")); dl.appendChild(rich("dd", null, p.fix));
+      c.appendChild(dl); c.appendChild(src(p.source)); w.appendChild(c);
+    });
+    s.appendChild(w);
+  }, G.pitfalls);
+
+  section("verify", "怎麼確認沒弄壞", null, function (s) {
+    var w = el("div", "checks");
+    arr(G.verify).forEach(function (v) {
+      var c = el("div", "card check");
+      c.appendChild(el("div", "w", v.what));
+      if (v.command) { var box = el("div", "cmd"), pre = el("pre"); pre.textContent = v.command; box.appendChild(pre); c.appendChild(box); }
+      c.appendChild(src(v.source)); w.appendChild(c);
+    });
+    s.appendChild(w);
+  }, G.verify);
+
+  section("unknowns", "尚未確認", "撰寫時查不到或互相矛盾的地方，使用前請先自行核對。", function (s) {
+    var c = el("div", "card unknowns"), ul = el("ul");
+    arr(G.unknowns).forEach(function (u) { ul.appendChild(rich("li", null, u)); });
+    c.appendChild(ul); s.appendChild(c);
+  }, G.unknowns);
+
+  section("glossary", "名詞", null, function (s) {
+    var w = el("div", "gloss");
+    arr(G.glossary).forEach(function (g) {
+      var c = el("div", "card term");
+      c.appendChild(el("div", "t", g.term)); c.appendChild(rich("div", "m", g.meaning));
+      w.appendChild(c);
+    });
+    s.appendChild(w);
+  }, G.glossary);
+
+  var ft = el("footer");
+  ft.textContent = "內容產生：" + (m.generated_by || "未註明") + "。標示「未查證」的項目沒有對應的原始檔案證據。";
+  app.appendChild(ft);
+
+  // TOC + scrollspy
+  var toc = document.getElementById("toc"), links = {};
+  sections.forEach(function (s, i) {
+    var a = el("a"); a.href = "#" + s.id;
+    a.appendChild(el("span", "n", String(i + 1).padStart(2, "0")));
+    a.appendChild(document.createTextNode(s.title));
+    toc.appendChild(a); links[s.id] = a;
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
+          links[e.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-10% 0px -80% 0px" });
+    sections.forEach(function (s) { io.observe(document.getElementById(s.id)); });
+  }
+
+  // Theme toggle (per-viewer convenience only)
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("guide-theme"); if (saved) root.dataset.theme = saved; } catch (e) {}
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("guide-theme", root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
